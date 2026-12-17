@@ -1,0 +1,65 @@
+<?xml version="1.0"?>
+<!-- SRDF: tells MoveIt how to USE the robot described in the URDF -->
+<robot name="fanuc">
+ 
+  <!-- Planning groups: sets of joints that are planned together -->
+  <group name="manipulator">
+    <chain base_link="base_link" tip_link="gripper_tcp"/>
+  </group>
+  <group name="gripper">
+    <joint name="left_finger_joint"/>
+    <joint name="right_finger_joint"/>
+  </group>
+  <group name="arm_with_gripper">
+    <group name="manipulator"/>
+    <group name="gripper"/>
+  </group>
+ 
+  <!-- Named poses -->
+  <group_state name="home" group="manipulator">
+    <joint name="joint_1" value="0"/>
+    <joint name="joint_2" value="0"/>
+    <joint name="joint_3" value="0"/>
+    <joint name="joint_4" value="0"/>
+    <joint name="joint_5" value="0"/>
+    <joint name="joint_6" value="0"/>
+  </group_state>
+  <group_state name="open" group="gripper">
+    <joint name="left_finger_joint" value="0.050"/>
+    <joint name="right_finger_joint" value="0.050"/>
+  </group_state>
+  <group_state name="close" group="gripper">
+    <joint name="left_finger_joint" value="0.021"/>
+    <joint name="right_finger_joint" value="0.021"/>
+  </group_state>
+  <group_state name="fully_closed" group="gripper">
+    <joint name="left_finger_joint" value="0"/>
+    <joint name="right_finger_joint" value="0"/>
+  </group_state>
+ 
+  <!-- The gripper is the "hand", attached at the TCP, carried by the manipulator group -->
+  <end_effector name="gripper_ee" parent_link="gripper_tcp" group="gripper" parent_group="manipulator"/>
+ 
+  <!-- The robot is bolted to the world -->
+  <virtual_joint name="virtual_joint" type="fixed" parent_frame="world" child_link="base_link"/>
+ 
+  <!-- Link pairs that are never checked against each other -->
+  <!-- Neighbours in the chain always touch: -->
+  <disable_collisions link1="base_link" link2="link_1" reason="Adjacent"/>
+  <disable_collisions link1="link_1" link2="link_2" reason="Adjacent"/>
+  <disable_collisions link1="link_2" link2="link_3" reason="Adjacent"/>
+  <disable_collisions link1="link_3" link2="link_4" reason="Adjacent"/>
+  <disable_collisions link1="link_4" link2="link_5" reason="Adjacent"/>
+  <disable_collisions link1="link_5" link2="link_6" reason="Adjacent"/>
+  <disable_collisions link1="link_6" link2="gripper_base" reason="Adjacent"/>
+  <disable_collisions link1="gripper_base" link2="left_finger" reason="Adjacent"/>
+  <disable_collisions link1="gripper_base" link2="right_finger" reason="Adjacent"/>
+  <!-- Pieces of the simple model that touch by design: -->
+  <disable_collisions link1="base_link" link2="link_2" reason="Never"/>
+  <disable_collisions link1="link_5" link2="gripper_base" reason="Never"/>
+  <disable_collisions link1="link_6" link2="left_finger" reason="Never"/>
+  <disable_collisions link1="link_6" link2="right_finger" reason="Never"/>
+  <disable_collisions link1="link_5" link2="left_finger" reason="Never"/>   <!-- finger roots sit inside the wrist (Step 8) -->
+  <disable_collisions link1="link_5" link2="right_finger" reason="Never"/>
+  <disable_collisions link1="left_finger" link2="right_finger" reason="Default"/>
+</robot>

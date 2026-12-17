@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<!-- The robot for MoveIt with mock (fake) hardware: no physics, joints just go where they are told -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="fanuc">
+  <xacro:arg name="initial_positions_file" default="$(find fanuc_moveit_config)/config/initial_positions.yaml"/>
+ 
+  <!-- 1. The robot body from Step 3 -->
+  <xacro:include filename="$(find fanuc_description)/urdf/fanuc.urdf"/>
+ 
+  <!-- 2. The ros2_control part: which joints can be commanded and read -->
+  <xacro:include filename="$(find fanuc_moveit_config)/config/fanuc.ros2_control.xacro"/>
+  <xacro:fanuc_ros2_control name="FakeSystem" initial_positions_file="$(arg initial_positions_file)"/>
+</robot>

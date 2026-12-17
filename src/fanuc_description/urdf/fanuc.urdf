@@ -1,0 +1,290 @@
+<?xml version="1.0"?>
+<!-- FANUC-style 6-axis arm + simple 2-finger gripper.
+     Joint offsets and limits follow the learning guide (Chapter 3).
+     Shapes are simple cylinders and boxes for now (no STL meshes yet). -->
+<robot name="fanuc">
+
+  <!-- Colours used by RViz -->
+  <material name="fanuc_yellow"><color rgba="0.96 0.76 0.07 1"/></material>
+  <material name="dark_grey"><color rgba="0.25 0.25 0.25 1"/></material>
+  <material name="light_grey"><color rgba="0.7 0.7 0.7 1"/></material>
+
+  <!-- ===================== ARM LINKS ===================== -->
+
+  <!-- base_link: the fixed column on the floor, 0.45 m tall -->
+  <link name="base_link">
+    <visual>
+      <origin xyz="0 0 0.225" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.12" length="0.45"/></geometry>
+      <material name="dark_grey"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.225" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.12" length="0.45"/></geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0.225" rpy="0 0 0"/>
+      <mass value="20.0"/>
+      <inertia ixx="0.4095" ixy="0" ixz="0" iyy="0.4095" iyz="0" izz="0.144"/>
+    </inertial>
+  </link>
+
+  <!-- link_1: the turning shoulder housing -->
+  <link name="link_1">
+    <visual>
+      <origin xyz="0.075 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.25 0.2 0.15"/></geometry>
+      <material name="fanuc_yellow"/>
+    </visual>
+    <collision>
+      <origin xyz="0.075 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.25 0.2 0.15"/></geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0.075 0 0" rpy="0 0 0"/>
+      <mass value="15.0"/>
+      <inertia ixx="0.07812" ixy="0" ixz="0" iyy="0.10625" iyz="0" izz="0.12813"/>
+    </inertial>
+  </link>
+
+  <!-- link_2: the upper arm, 0.60 m long, pointing up at home -->
+  <link name="link_2">
+    <visual>
+      <origin xyz="0 0 0.3" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.06" length="0.6"/></geometry>
+      <material name="fanuc_yellow"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.3" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.06" length="0.6"/></geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0.3" rpy="0 0 0"/>
+      <mass value="10.0"/>
+      <inertia ixx="0.309" ixy="0" ixz="0" iyy="0.309" iyz="0" izz="0.018"/>
+    </inertial>
+  </link>
+
+  <!-- link_3: the elbow block, 0.20 m tall -->
+  <link name="link_3">
+    <visual>
+      <origin xyz="0 0 0.1" rpy="0 0 0"/>
+      <geometry><box size="0.12 0.12 0.2"/></geometry>
+      <material name="fanuc_yellow"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.1" rpy="0 0 0"/>
+      <geometry><box size="0.12 0.12 0.2"/></geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0.1" rpy="0 0 0"/>
+      <mass value="6.0"/>
+      <inertia ixx="0.0272" ixy="0" ixz="0" iyy="0.0272" iyz="0" izz="0.0144"/>
+    </inertial>
+  </link>
+
+  <!-- link_4: the forearm, 0.64 m long, pointing forward (+x) -->
+  <link name="link_4">
+    <visual>
+      <origin xyz="0.32 0 0" rpy="0 1.5708 0"/>
+      <geometry><cylinder radius="0.05" length="0.64"/></geometry>
+      <material name="fanuc_yellow"/>
+    </visual>
+    <collision>
+      <origin xyz="0.32 0 0" rpy="0 1.5708 0"/>
+      <geometry><cylinder radius="0.05" length="0.64"/></geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0.32 0 0" rpy="0 1.5708 0"/>
+      <mass value="5.0"/>
+      <inertia ixx="0.17379" ixy="0" ixz="0" iyy="0.17379" iyz="0" izz="0.00625"/>
+    </inertial>
+  </link>
+
+  <!-- link_5: the wrist, 0.10 m long -->
+  <link name="link_5">
+    <visual>
+      <origin xyz="0.05 0 0" rpy="0 1.5708 0"/>
+      <geometry><cylinder radius="0.04" length="0.1"/></geometry>
+      <material name="dark_grey"/>
+    </visual>
+    <collision>
+      <origin xyz="0.05 0 0" rpy="0 1.5708 0"/>
+      <geometry><cylinder radius="0.04" length="0.1"/></geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0.05 0 0" rpy="0 1.5708 0"/>
+      <mass value="2.0"/>
+      <inertia ixx="0.00247" ixy="0" ixz="0" iyy="0.00247" iyz="0" izz="0.0016"/>
+    </inertial>
+  </link>
+
+  <!-- link_6: the flange (the round plate the tool is bolted to) -->
+  <link name="link_6">
+    <visual>
+      <origin xyz="-0.01 0 0" rpy="0 1.5708 0"/>
+      <geometry><cylinder radius="0.04" length="0.02"/></geometry>
+      <material name="light_grey"/>
+    </visual>
+    <collision>
+      <origin xyz="-0.01 0 0" rpy="0 1.5708 0"/>
+      <geometry><cylinder radius="0.04" length="0.02"/></geometry>
+    </collision>
+    <inertial>
+      <origin xyz="-0.01 0 0" rpy="0 1.5708 0"/>
+      <mass value="0.5"/>
+      <inertia ixx="0.00022" ixy="0" ixz="0" iyy="0.00022" iyz="0" izz="0.0004"/>
+    </inertial>
+  </link>
+
+  <!-- tool0: an empty frame on the flange. Its z-axis points out of the flange. -->
+  <link name="tool0"/>
+
+  <!-- ===================== ARM JOINTS ===================== -->
+
+  <joint name="joint_1" type="revolute">
+    <origin xyz="0 0 0.45" rpy="0 0 0"/>
+    <parent link="base_link"/>
+    <child link="link_1"/>
+    <axis xyz="0 0 1"/>                 <!-- turns left/right -->
+    <limit lower="-3.14" upper="3.14" effort="1000" velocity="3.67"/>
+  </joint>
+
+  <joint name="joint_2" type="revolute">
+    <origin xyz="0.15 0 0" rpy="0 0 0"/>
+    <parent link="link_1"/>
+    <child link="link_2"/>
+    <axis xyz="0 1 0"/>                 <!-- shoulder tips forward/back -->
+    <limit lower="-1.57" upper="2.79" effort="1000" velocity="3.32"/>
+  </joint>
+
+  <joint name="joint_3" type="revolute">
+    <origin xyz="0 0 0.6" rpy="0 0 0"/>
+    <parent link="link_2"/>
+    <child link="link_3"/>
+    <axis xyz="0 -1 0"/>                <!-- elbow -->
+    <limit lower="-3.14" upper="4.61" effort="1000" velocity="3.67"/>
+  </joint>
+
+  <joint name="joint_4" type="revolute">
+    <origin xyz="0 0 0.2" rpy="0 0 0"/>
+    <parent link="link_3"/>
+    <child link="link_4"/>
+    <axis xyz="-1 0 0"/>                <!-- forearm roll -->
+    <limit lower="-3.31" upper="3.31" effort="1000" velocity="6.98"/>
+  </joint>
+
+  <joint name="joint_5" type="revolute">
+    <origin xyz="0.64 0 0" rpy="0 0 0"/>
+    <parent link="link_4"/>
+    <child link="link_5"/>
+    <axis xyz="0 -1 0"/>                <!-- wrist bend -->
+    <limit lower="-3.31" upper="3.31" effort="1000" velocity="6.98"/>
+  </joint>
+
+  <joint name="joint_6" type="revolute">
+    <origin xyz="0.1 0 0" rpy="0 0 0"/>
+    <parent link="link_5"/>
+    <child link="link_6"/>
+    <axis xyz="-1 0 0"/>                <!-- flange spin -->
+    <limit lower="-6.28" upper="6.28" effort="1000" velocity="10.47"/>
+  </joint>
+
+  <!-- Turn the frame so tool0's z-axis points along link_6's x-axis (out of the flange) -->
+  <joint name="link_6-tool0" type="fixed">
+    <origin xyz="0 0 0" rpy="3.14159265 -1.57079633 0"/>
+    <parent link="link_6"/>
+    <child link="tool0"/>
+  </joint>
+
+  <!-- ===================== GRIPPER ===================== -->
+  <!-- All gripper frames use tool0's directions: z = out of the flange, y = finger slide direction -->
+
+  <!-- gripper_base: a 100 mm cube bolted to the flange -->
+  <link name="gripper_base">
+    <visual>
+      <origin xyz="0 0 0.05" rpy="0 0 0"/>
+      <geometry><box size="0.1 0.1 0.1"/></geometry>
+      <material name="dark_grey"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.05" rpy="0 0 0"/>
+      <geometry><box size="0.1 0.1 0.1"/></geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0.05" rpy="0 0 0"/>
+      <mass value="1.0"/>
+      <inertia ixx="0.00167" ixy="0" ixz="0" iyy="0.00167" iyz="0" izz="0.00167"/>
+    </inertial>
+  </link>
+
+  <joint name="tool0-gripper_base" type="fixed">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <parent link="tool0"/>
+    <child link="gripper_base"/>
+  </joint>
+
+  <!-- Fingers: 30 x 30 x 220 mm boxes. The inner face of each finger sits at
+       y = +q (left) and y = -q (right), so the gap between fingers is 2 x q.
+       q = 0.050 is fully open (100 mm gap), q = 0 is fully closed. -->
+  <link name="left_finger">
+    <visual>
+      <origin xyz="0 0.015 0.11" rpy="0 0 0"/>
+      <geometry><box size="0.03 0.03 0.22"/></geometry>
+      <material name="light_grey"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0.015 0.11" rpy="0 0 0"/>
+      <geometry><box size="0.03 0.03 0.22"/></geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0.015 0.11" rpy="0 0 0"/>
+      <mass value="0.2"/>
+      <inertia ixx="0.00082" ixy="0" ixz="0" iyy="0.00082" iyz="0" izz="0.00003"/>
+    </inertial>
+  </link>
+
+  <link name="right_finger">
+    <visual>
+      <origin xyz="0 -0.015 0.11" rpy="0 0 0"/>
+      <geometry><box size="0.03 0.03 0.22"/></geometry>
+      <material name="light_grey"/>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.015 0.11" rpy="0 0 0"/>
+      <geometry><box size="0.03 0.03 0.22"/></geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 -0.015 0.11" rpy="0 0 0"/>
+      <mass value="0.2"/>
+      <inertia ixx="0.00082" ixy="0" ixz="0" iyy="0.00082" iyz="0" izz="0.00003"/>
+    </inertial>
+  </link>
+
+  <joint name="left_finger_joint" type="prismatic">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <parent link="gripper_base"/>
+    <child link="left_finger"/>
+    <axis xyz="0 1 0"/>                 <!-- slides along +y -->
+    <limit lower="0.0" upper="0.050" effort="100" velocity="0.20"/>
+  </joint>
+
+  <joint name="right_finger_joint" type="prismatic">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <parent link="gripper_base"/>
+    <child link="right_finger"/>
+    <axis xyz="0 -1 0"/>                <!-- slides along -y -->
+    <limit lower="0.0" upper="0.050" effort="100" velocity="0.20"/>
+  </joint>
+
+  <!-- gripper_tcp: the Tool Centre Point, between the fingertips, 220 mm from the flange.
+       Its z-axis points out of the fingers. -->
+  <link name="gripper_tcp"/>
+
+  <joint name="gripper_base-gripper_tcp" type="fixed">
+    <origin xyz="0 0 0.22" rpy="0 0 0"/>
+    <parent link="gripper_base"/>
+    <child link="gripper_tcp"/>
+  </joint>
+
+</robot>

@@ -1,0 +1,10 @@
+# Where every joint starts (radians for the arm, metres for the fingers)
+initial_positions:
+  joint_1: 0.0
+  joint_2: 0.0
+  joint_3: 0.0
+  joint_4: 0.0
+  joint_5: 0.0
+  joint_6: 0.0
+  left_finger_joint: 0.05    # open
+  right_finger_joint: 0.05   # open

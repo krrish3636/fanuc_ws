@@ -1,0 +1,59 @@
+# workcell.yaml: the ONE place where the cell is described (guide Chapter 5).
+# Positions are in metres, in the "world" frame: x forward, y left, z up. Robot base at (0, 0, 0).
+# After you change this file, run:  python3 ~/fanuc_ws/src/fanuc_pick_place/scripts/generate_world.py
+ 
+workcell:
+  # Every box of the cell: centre position [x, y, z] and size [x, y, z].
+  # gazebo: false = only for MoveIt (Gazebo already has its own ground plane).
+  objects: [floor, table, pickup_fixture, nest_divider_1, nest_divider_2, pallet,
+            fence_back, fence_left, fence_right]
+ 
+  floor:          {position: [0.0, 0.0, -0.03],    size: [4.0, 4.0, 0.05],    color: [0.5, 0.5, 0.5], gazebo: false}
+  table:          {position: [0.85, 0.55, 0.33],   size: [0.55, 0.45, 0.66],  color: [0.4, 0.4, 0.4]}
+  pickup_fixture: {position: [0.85, 0.55, 0.69],   size: [0.55, 0.45, 0.06],  color: [0.1, 0.3, 0.8]}   # top at z = 0.72
+  nest_divider_1: {position: [0.72, 0.477, 0.7325], size: [0.06, 0.02, 0.025], color: [0.95, 0.95, 0.95]}
+  nest_divider_2: {position: [0.72, 0.625, 0.7325], size: [0.06, 0.02, 0.025], color: [0.95, 0.95, 0.95]}
+  pallet:         {position: [-0.65, 0.55, 0.075], size: [0.40, 0.55, 0.15],  color: [0.6, 0.4, 0.2]}   # deck at z = 0.15
+  fence_back:     {position: [0.0, 1.85, 1.0],     size: [3.4, 0.05, 2.0],    color: [0.95, 0.8, 0.1]}
+  fence_left:     {position: [-1.7, 0.675, 1.0],   size: [0.05, 2.35, 2.0],   color: [0.95, 0.8, 0.1]}
+  fence_right:    {position: [1.7, 0.675, 1.0],    size: [0.05, 2.35, 2.0],   color: [0.95, 0.8, 0.1]}
+ 
+parts:
+  ids: [socket_box, junction_box, lamp_socket]     # the order of one cycle
+ 
+  # Part frame: origin in the middle of the BOTTOM face. Long side along the part's x.
+  # pick_pose / place_pose: [x, y, z, yaw]. yaw 1.5708 turns the long side along world y,
+  # so the fingers close across world x and never reach a neighbour.
+  socket_box:
+    shape: box
+    size: [0.089, 0.050, 0.056]
+    grasp_height: 0.030          # fingertips 30 mm above the bottom face
+    grasp_width: 0.050           # width between the jaws
+    grasp_yaw_step: 3.14159265   # try grasps every 180 deg
+    pick_pose:  [0.72, 0.40, 0.721, 1.5708]
+    place_pose: [-0.65, 0.40, 0.151, 1.5708]
+    mass: 0.182
+    color: [0.9, 0.9, 0.85]
+ 
+  junction_box:
+    shape: box
+    size: [0.096, 0.062, 0.061]
+    grasp_height: 0.030
+    grasp_width: 0.062
+    grasp_yaw_step: 3.14159265
+    pick_pose:  [0.72, 0.55, 0.721, 1.5708]
+    place_pose: [-0.65, 0.55, 0.151, 1.5708]
+    mass: 0.308
+    color: [0.25, 0.25, 0.25]
+ 
+  lamp_socket:
+    shape: cylinder
+    radius: 0.020                # 40 mm wide
+    length: 0.046                # 46 mm tall
+    grasp_height: 0.025
+    grasp_width: 0.040
+    grasp_yaw_step: 0.78539816   # round: any of 8 directions
+    pick_pose:  [0.72, 0.68, 0.721, 1.5708]
+    place_pose: [-0.65, 0.68, 0.151, 1.5708]
+    mass: 0.023
+    color: [0.85, 0.75, 0.55]

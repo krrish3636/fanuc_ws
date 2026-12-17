@@ -1,0 +1,42 @@
+# task.yaml: the knobs of the pick-and-place brain (guide Chapter 9)
+# Change a value, then just restart task_manager.launch.py (no rebuild needed:
+# colcon --symlink-install links this file).
+fanuc_task_manager:
+  ros__parameters:
+    # Names from the SRDF
+    arm_group: manipulator
+    hand_group: gripper
+    eef: gripper_ee
+    hand_frame: gripper_tcp          # the TCP, between the fingertips
+    open_pose: open
+    close_pose: close
+    home_pose: home
+ 
+    # Speed (fraction 0..1 of the joint limits)
+    arm_velocity: 0.25               # free moves (OMPL)
+    arm_acceleration: 0.25
+    cartesian_velocity: 0.10         # straight moves near the parts: slower
+    gripper_velocity: 0.50
+ 
+    # Straight-line moves, metres (min = must reach, max = try up to)
+    approach_min: 0.08
+    approach_max: 0.15
+    lift_min: 0.05
+    lift_max: 0.15
+    lower_min: 0.05
+    lower_max: 0.15
+    retreat_min: 0.08
+    retreat_max: 0.15
+ 
+    finger_clearance: 0.001          # each finger stops 1 mm from the part
+    pick_support: [pickup_fixture, nest_divider_1, nest_divider_2]   # the part may touch these while picked
+ 
+    # Planning
+    max_solutions: 5                 # MTC keeps planning until it has this many, then takes the cheapest
+    max_ik_solutions: 4
+    connect_timeout: 5.0             # seconds for each free move
+ 
+    # Cycle
+    return_home_each_part: false
+    return_home_at_end: true
+    auto_start_delay: 10.0           # with auto_start:=true, wait this long (s) for the controllers first
